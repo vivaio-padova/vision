@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIVAIO — Strategic Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C4F85A;--ink:#080808;--white:#FFFFFF;--g1:#888;--g2:#1a1a1a;--g3:#2a2a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
+
+/* header */
+header{padding:72px 6vw 56px;border-bottom:1px solid var(--g3)}
+header .mono{color:var(--lime);font-size:13px;text-transform:uppercase}
+header h1{font-size:clamp(44px,7vw,92px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:20px 0 18px}
+header p{color:#cfcfcf;font-size:17px}
+.journey-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.chip{border:1px solid var(--g3);border-radius:999px;padding:6px 14px;font-size:13px;color:#ddd}
+.chip b{color:var(--lime);font-weight:500;font-family:"JetBrains Mono",monospace}
+
+/* sections */
+section{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(320px,1.6fr);gap:48px;padding:64px 6vw;border-bottom:1px solid var(--g3)}
+section:nth-of-type(even){background:#0c0c0c}
+@media(max-width:900px){section{grid-template-columns:1fr;gap:24px;padding:48px 6vw}}
+.sh .num{font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:13px}
+.sh h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.sb>p{color:#e6e6e6;font-size:16px;margin-bottom:16px;max-width:760px}
+.sb h3{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px;text-transform:uppercase;color:var(--lime);margin:34px 0 14px;letter-spacing:.04em}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
+.card{background:#141414;border:1px solid var(--g3);border-top:4px solid var(--lime);padding:18px;transition:background .15s,color .15s,transform .15s}
+.card:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+.card:hover p,.card:hover .k{color:var(--ink)}
+.card .k{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+.card p{font-size:14.5px;color:#cfcfcf}
+.card .idx{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--lime);margin-bottom:10px}
+.card:hover .idx{color:var(--ink)}
+
+/* purpose / vision / mission */
+.pvm{display:grid;gap:12px}
+.pvm .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px;border:1px solid var(--g3)}
+.pvm .row:nth-child(1){background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.pvm .row:nth-child(2){background:var(--white);color:var(--ink);border-color:var(--white)}
+.pvm .row:nth-child(3){background:#141414}
+.pvm .lab{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;padding-top:6px}
+.pvm .row:nth-child(3) .lab{color:var(--lime)}
+.pvm .claim{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.pvm .row p{font-size:15px}
+.pvm .row:nth-child(3) p{color:#cfcfcf}
+@media(max-width:600px){.pvm .row{grid-template-columns:1fr;gap:6px}}
+
+/* positioning */
+.scale{display:flex;align-items:stretch;gap:0;margin:6px 0 26px;flex-wrap:wrap}
+.scale .st{flex:1 1 150px;padding:22px 18px;border:1px solid var(--g3)}
+.scale .st .n{font-family:"JetBrains Mono",monospace;font-size:44px;font-weight:700;line-height:1;color:var(--lime)}
+.scale .st .w{font-size:18px;font-weight:600;margin-top:10px}
+.scale .st.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.scale .st.on .n{color:var(--ink)}
+.scale .arr{display:flex;align-items:center;padding:0 10px;font-size:22px;color:var(--lime)}
+@media(max-width:600px){.scale .arr{display:none}.scale{gap:8px}}
+
+/* journey */
+.jr{display:grid;gap:14px}
+.lvl{display:block;padding:22px;background:#141414;border:1px solid var(--g3)}
+.lvl .n{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;color:var(--lime);margin-right:4px}
+.lvl .sl{color:#555;font-weight:400;margin:0 4px}
+.lvl .pct{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink);background:var(--lime);padding:2px 8px;vertical-align:middle}
+.lvl h4{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.lvl .tl{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+.lvl p{font-size:15px;color:#e6e6e6}
+.bar{height:6px;background:var(--g3);margin-top:14px}
+.bar span{display:block;height:100%;background:var(--lime)}
+@media(max-width:600px){.lvl{grid-template-columns:1fr;gap:10px}}
+.note{font-size:13px;color:var(--g1);border-left:2px solid var(--lime);padding-left:12px;margin:0 0 22px;max-width:760px}
+.note.after{margin:22px 0 0}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.acts{grid-template-columns:1fr}}
+.col{border:1px solid var(--g3);background:#141414}
+.col .hd{padding:16px 18px;background:var(--lime);color:var(--ink)}
+.col:nth-child(2) .hd{background:var(--white)}
+.col:nth-child(3) .hd{background:var(--ink);color:var(--white);border-bottom:1px solid var(--g3)}
+.col .hd .n{font-family:"JetBrains Mono",monospace;font-size:12px}
+.col .hd h4{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.col:nth-child(3) .hd .n{color:var(--lime)}
+.it{padding:14px 18px;border-top:1px solid var(--g3)}
+.it:first-of-type{border-top:none}
+.it b{display:block;font-weight:600;font-size:16px;margin-bottom:3px}
+.it span{font-size:14px;color:#bbb}
+.it.focus{border-left:4px solid var(--lime);background:#1a1f10}
+.it.focus b{font-size:18px}
+.it.focus span{color:#e6e6e6}
+.it .ft{display:inline-block;font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;background:var(--lime);color:var(--ink);padding:2px 7px;margin-bottom:8px}
+
+/* gemme */
+.gem{margin-top:14px;padding:26px;background:var(--lime);color:var(--ink)}
+.gem .tl{font-family:"JetBrains Mono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.gem h4{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.gem p{font-size:15px;margin-top:10px;max-width:760px}
+.it.cohort{background:#0f0f0f}
+.it.cohort .ft{background:transparent;color:var(--lime);border:1px solid var(--lime);padding:2px 7px}
+.it.cohort span{color:#e6e6e6}
+
+/* footer */
+footer{padding:80px 6vw 96px}
+footer .big{font-size:clamp(32px,5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:1000px}
+footer .big em{font-style:normal;color:var(--lime)}
+footer .mono{color:var(--g1);font-size:12px;text-transform:uppercase;margin-top:28px}
+
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{break-inside:avoid}
+  .card:hover{background:#141414;color:var(--white);transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mono">Vivaio./ Where the future grows</div>
+  <h1>Strategic Playbook</h1>
+  <p>Identità, posizionamento e modello operativo • Padova</p>
+</header>
+
+<section id="il-problema">
+  <div class="sh"><div class="num">01 /</div><h2>Il problema</h2></div>
+  <div class="sb">
+    <p>A Padova le iniziative su imprenditorialità e startup stanno cominciando a nascere, ma hanno quattro limiti che impediscono loro di stimolare davvero i giovani che vogliono fare impresa.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+      <div class="card"><div class="k">Frammentate —</div><p>Non esiste un punto di riferimento per parlare di imprenditorialità. Trovare eventi coerenti richiede molta energia a chi è interessato e finisce per essere frustrante.</p></div>
+      <div class="card"><div class="k">Datate —</div><p>Si parla ancora di business plan, trattando le startup come piccole e medie imprese. Le startup sono però realtà diverse, con radici e ambizioni diverse: servono strumenti attuali, centrati sulla validazione delle idee.</p></div>
+      <div class="card"><div class="k">Discontinue —</div><p>Mancano percorsi che accompagnino i ragazzi nelle prime fasi di un’impresa. La motivazione accende l’entusiasmo, ma un progetto decolla solo con disciplina e perseveranza. Senza continuità, resta un gioco che dura il tempo di un concorso.</p></div>
+      <div class="card"><div class="k">Diluite —</div><p>I talenti più promettenti si trovano spesso in conversazioni da cui hanno poco da imparare, e finiscono per allontanarsi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="il-progetto">
+  <div class="sh"><div class="num">02 /</div><h2>Il progetto</h2></div>
+  <div class="sb">
+    <p>VIVAIO è una community di studenti, giovani talenti e aspiranti imprenditori che nasce a Padova con l’obiettivo di avvicinare le nuove generazioni all’imprenditorialità, all’innovazione e alla creazione d’impresa.</p>
+    <p>La peculiarità di VIVAIO è il suo approccio bottom-up. Il progetto parte dal basso, direttamente dai giovani, dalle loro esigenze, dalle loro aspirazioni e dal loro desiderio di avere un impatto sulla realtà che li circonda. I giovani non sono semplicemente destinatari di opportunità, ma protagonisti della loro creazione.</p>
+    <p>VIVAIO è uno spazio costruito con loro e attraverso di loro, capace di evolvere sulla base dei loro interessi e delle loro iniziative. L’imprenditorialità non è soltanto creazione d’impresa, ma uno strumento per incidere sulla realtà, generare valore e contribuire al cambiamento.</p>
+    <p>VIVAIO si posiziona a monte degli incubatori e degli acceleratori tradizionali: intercetta le persone prima che abbiano un’idea, un team o un progetto definito. Non è semplicemente un’associazione che organizza eventi, ma un ambiente in cui incontrarsi, sperimentare e costruire insieme.</p>
+    <h3>Built from the bottom up</h3>
+    <div class="grid">
+      <div class="card"><div class="k">Youth-driven —</div><p>I giovani orientano l’evoluzione della community.</p></div>
+      <div class="card"><div class="k">Needs-driven —</div><p>Le iniziative nascono dalle esigenze reali dei membri.</p></div>
+      <div class="card"><div class="k">Community-led —</div><p>I membri partecipano attivamente alla costruzione di VIVAIO.</p></div>
+      <div class="card"><div class="k">Impact-oriented —</div><p>L’imprenditorialità è un mezzo per generare valore e impatto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="perche-vivaio">
+  <div class="sh"><div class="num">03 /</div><h2>Perché VIVAIO</h2></div>
+  <div class="sb">
+    <p>Siamo a Padova, la città dell’Orto Botanico, il più antico orto botanico universitario al mondo ancora nella sua sede originaria. Una città in cui, da secoli, coltivare significa anche conoscere, esplorare, sperimentare e innovare.</p>
+    <p>Il nome VIVAIO nasce da questo legame con il territorio, ma soprattutto da una metafora che rappresenta la nostra idea di crescita. Un vivaio è un luogo in cui si creano le condizioni affinché qualcosa possa nascere, crescere e svilupparsi. Non si impone a priori una forma, ma si costruisce un ambiente favorevole all’espressione del potenziale di ciascuno.</p>
+    <p>Allo stesso modo, VIVAIO vuole essere un terreno fertile per le nuove generazioni: un luogo in cui coltivare curiosità, ambizioni, competenze, relazioni e idee, senza imporre percorsi o risultati prestabiliti.</p>
+    <div class="grid" style="margin:28px 0 24px">
+      <div class="card"><div class="k">Radici —</div><p>Il legame con Padova, il territorio e la sua comunità.</p></div>
+      <div class="card"><div class="k">Terreno fertile —</div><p>Un ambiente favorevole alla nascita di idee, relazioni e opportunità.</p></div>
+      <div class="card"><div class="k">Diversità —</div><p>La contaminazione tra discipline, competenze e prospettive.</p></div>
+      <div class="card"><div class="k">Crescita —</div><p>Lo sviluppo personale e imprenditoriale nel rispetto delle ambizioni individuali.</p></div>
+      <div class="card"><div class="k">Autonomia —</div><p>La capacità di uscire dal vivaio e generare valore nel mondo.</p></div>
+    </div>
+    <p>La scelta di un nome italiano esprime un’identità autentica e radicata nel territorio, pur conservando una vocazione internazionale.</p>
+  </div>
+</section>
+
+<section id="purpose-vision-mission">
+  <div class="sh"><div class="num">04 /</div><h2>Purpose, Vision &amp; Mission</h2></div>
+  <div class="sb">
+    <div class="pvm">
+      <div class="row"><div class="lab">PURPOSE /</div><div><div class="claim">Unlock entrepreneurial potential. —</div><p>Liberare il potenziale imprenditoriale delle nuove generazioni, stimolando la volontà e la capacità di costruire qualcosa di proprio.</p></div></div>
+      <div class="row"><div class="lab">VISION /</div><div><div class="claim">A generation of builders. —</div><p>Contribuire alla nascita di una generazione di persone intraprendenti, capaci di trasformare problemi, idee e opportunità in progetti concreti.</p></div></div>
+      <div class="row"><div class="lab">MISSION /</div><div><div class="claim">Turn curiosity into action. —</div><p>Creare un ambiente in cui studenti e giovani possano incontrarsi, imparare, sperimentare e sviluppare iniziative imprenditoriali.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="il-posizionamento">
+  <div class="sh"><div class="num">05 /</div><h2>Il posizionamento</h2></div>
+  <div class="sb">
+    <div class="scale" aria-label="−1 Curiosità → 0 Idea → 1 Progetto">
+      <div class="st on"><div class="n">−1</div><div class="w">Curiosità</div></div>
+      <div class="arr">→</div>
+      <div class="st"><div class="n">0</div><div class="w">Idea</div></div>
+      <div class="arr">→</div>
+      <div class="st"><div class="n">1</div><div class="w">Progetto</div></div>
+    </div>
+    <p>VIVAIO interviene prima che esista un progetto imprenditoriale strutturato. Non serve avere un’idea per entrare nella community: è sufficiente avere curiosità, ambizione e voglia di mettersi in gioco. VIVAIO vuole essere un pre-incubatore di persone, prima ancora che di imprese.</p>
+    <p>Il suo ruolo non è sostituirsi agli attori dell’ecosistema imprenditoriale, ma alimentarli, creando le condizioni affinché emergano nuovi talenti, team e progetti.</p>
+  </div>
+</section>
+
+<section id="members-journey">
+  <div class="sh"><div class="num">06 /</div><h2>Members Journey</h2></div>
+  <div class="sb">
+    <p class="note">Il modello si articola in tre livelli di coinvolgimento. Le percentuali rappresentano una distribuzione indicativa della community, non risultati misurati. Descrivono come si distribuiscono le persone, non lo sforzo organizzativo: il livello −1 è ampio e leggero, mentre l’energia del team si concentra sui livelli 0 e 1.</p>
+    <div class="jr">
+      <div class="lvl"><div><h4><span class="n">−1</span> <span class="sl">/</span> Inspiration <span class="sl">—</span> <span class="pct">80%</span></h4><div class="tl">Discover what’s possible.</div><p>Il punto di ingresso per studenti e giovani curiosi, anche senza intenzione di fondare una startup. L’obiettivo è ampliare gli orizzonti, conoscere nuovi modelli di riferimento, stimolare il pensiero critico e creare relazioni.</p><div class="bar"><span style="width:80%"></span></div></div></div>
+      <div class="lvl"><div><h4><span class="n">0</span> <span class="sl">/</span> Exploration <span class="sl">—</span> <span class="pct">15%</span></h4><div class="tl">Explore what you could build.</div><p>La curiosità diventa sperimentazione: esplorare problemi, generare idee, confrontarsi con potenziali clienti e collaborare con persone dalle competenze complementari. Anche comprendere che un’idea non funziona è un risultato di valore.</p><div class="bar"><span style="width:15%"></span></div></div></div>
+      <div class="lvl"><div><h4><span class="n">1</span> <span class="sl">/</span> Building <span class="sl">—</span> <span class="pct">5%</span></h4><div class="tl">Build something real.</div><p>Trasformare opportunità validate in progetti concreti, favorendo la costituzione di team, lo sviluppo di prototipi e MVP e il confronto con il mercato, fino alla prosecuzione autonoma o all’accesso a incubatori e acceleratori.</p><div class="bar"><span style="width:5%"></span></div></div></div>
+    </div>
+    <div class="gem">
+      <div class="tl">Le gemme</div>
+      <h4>Per chi vuole davvero avviare una startup.</h4>
+      <p>Le gemme sono i talenti più determinati della community. Hanno un’offerta dedicata, il programma a coorte del livello Building, in cui possono confrontarsi tra pari, amplificare conoscenze e network e crescere in un ambiente profondamente stimolante.</p>
+      <p>Si diventa gemme in base al lavoro fatto, per esempio un certo numero di interviste a potenziali clienti o un prototipo, e non in base a un giudizio sulla persona. La porta è aperta a tutti, ma si apre lavorando: il livello aperto resta il bacino da cui nascono le gemme future.</p>
+      <p>L’obiettivo è che possano avviare la propria attività a Padova, in un ecosistema che li sostiene, prima di un eventuale passo successivo verso centri più grandi.</p>
+    </div>
+    <p class="note after">La partecipazione ai livelli −1 e 0 è libera e non necessariamente lineare: ogni membro sceglie quanto coinvolgersi. Al gruppo delle gemme si accede invece con il lavoro fatto.</p>
+  </div>
+</section>
+
+<section id="obiettivi-strategici">
+  <div class="sh"><div class="num">07 /</div><h2>Obiettivi strategici</h2></div>
+  <div class="sb">
+    <div class="grid">
+      <div class="card"><div class="k">Build a community</div><p>Creare un punto di aggregazione riconoscibile per studenti e giovani intraprendenti.</p></div>
+      <div class="card"><div class="k">Spread entrepreneurial culture</div><p>Diffondere una cultura dell’iniziativa, della sperimentazione, dell’autonomia e del rischio consapevole, superando la paura del fallimento.</p></div>
+      <div class="card"><div class="k">Develop entrepreneurial skills</div><p>Sviluppare competenze attraverso esperienze pratiche, problemi reali e apprendimento sul campo.</p></div>
+      <div class="card"><div class="k">Connect people</div><p>Favorire relazioni, collaborazioni e team multidisciplinari.</p></div>
+      <div class="card"><div class="k">Generate new ventures</div><p>Stimolare la nascita di iniziative imprenditoriali, dalla generazione dell’idea alla sua concretizzazione.</p></div>
+      <div class="card"><div class="k">Connect the ecosystem</div><p>Creare un ponte tra studenti, founder, professionisti, imprese, università e incubatori.</p></div>
+      <div class="card"><div class="k">Retain local talent</div><p>Contribuire a rendere Padova un territorio attrattivo per i giovani che vogliono fare impresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="le-attivita">
+  <div class="sh"><div class="num">08 /</div><h2>Le attività</h2></div>
+  <div class="sb">
+    <p>I format rispondono alle esigenze dei membri lungo la Members Journey e possono evolvere sulla base delle loro proposte.</p>
+    <div class="acts">
+      <div class="col">
+        <div class="hd"><h4>Inspiration</h4></div>
+        <div class="it"><b>Vivaio Talk —</b><span>Incontri con founder, imprenditori e giovani innovatori.</span></div>
+        <div class="it"><b>Networking Events —</b><span>Occasioni di incontro e contaminazione.</span></div>
+        <div class="it"><b>Dead Startup Society —</b><span>Storie di fallimento e apprendimento.</span></div>
+        <div class="it"><b>Company Visits —</b><span>Visite presso realtà imprenditoriali e innovative.</span></div>
+      </div>
+      <div class="col">
+        <div class="hd"><h4>Exploration</h4></div>
+        <div class="it"><b>Idea Jam —</b><span>Generazione collaborativa di idee e opportunità.</span></div>
+        <div class="it"><b>Action Learning —</b><span>Apprendimento attraverso problemi reali.</span></div>
+        <div class="it"><b>Validation Sprint —</b><span>Verifica di problemi e ipotesi di business.</span></div>
+      </div>
+      <div class="col">
+        <div class="hd"><h4>Building</h4></div>
+        <div class="it cohort"><i class="ft">Programma a coorte · per le gemme</i><span>Lo stesso gruppo, per un numero definito di settimane, con obiettivi chiari a ogni tappa.</span></div>
+        <div class="it focus"><i class="ft">Focus</i><b>Product-Market Fit Lab —</b><span>Verificare con utenti reali se il prodotto risolve un problema concreto e se qualcuno è disposto a pagare per usarlo. Interviste, test, prime metriche e iterazioni rapide fino a trovare il fit.</span></div>
+        <div class="it focus"><i class="ft">Focus</i><b>AI Builder Sessions —</b><span>Usare l’intelligenza artificiale per avviare un progetto con poche risorse: ricerca di mercato, prototipi e landing page di test, automazioni e analisi dei feedback.</span></div>
+        <div class="it"><b>Demo Day —</b><span>Presentazione dei progetti alla community e all’ecosistema a conclusione del percorso.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="il-team">
+  <div class="sh"><div class="num">09 /</div><h2>Il team</h2></div>
+  <div class="sb">
+    <p>VIVAIO è promosso da un gruppo di persone legate a Padova che condividono la stessa convinzione: le idee crescono meglio quando incontrano le persone giuste e un terreno su cui mettere radici.</p>
+    <p>Coerentemente con l’approccio bottom-up, il team non è un gruppo chiuso. Chi partecipa alla community può entrare a farne parte, proporre iniziative e contribuire alla crescita di VIVAIO.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="big">We don’t just grow startups. <em>We grow people who build them.</em></div>
+</footer>
+
+</body>
+</html>

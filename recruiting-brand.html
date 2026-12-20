@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entra in VIVAIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Stessa brand identity di index.html: nero #080808, lime #C4F85A, bianco; Inter + JetBrains Mono; angoli vivi, bordi #2a2a2a. */
+:root{color-scheme:dark;--lime:#C4F85A;--ink:#080808;--white:#FFFFFF;--g1:#888;--g2:#1a1a1a;--g3:#2a2a2a;--card:#141414;--soft:#cfcfcf;--txt:#e6e6e6}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--white);font-family:Inter,"Helvetica Neue",Arial,sans-serif;line-height:1.55;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:14px 24px;border:0;background:var(--lime);color:var(--ink);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:none;color:var(--white);border:1px solid var(--g3)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime);filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* barra in alto */
+.draft{background:var(--lime);color:var(--ink);font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.03em;text-align:center;padding:8px 16px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ink) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--g3)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 6vw}
+.wm{font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.wm span{color:var(--lime)}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{text-decoration:none;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.03em;padding:10px 10px;color:#ddd}
+.top nav a:hover{color:var(--lime)}
+.top nav .o{display:none}
+@media(min-width:760px){.top nav .o{display:inline-block}}
+
+/* hero, come header di index */
+.hero{padding:72px 6vw 64px;border-bottom:1px solid var(--g3);display:grid;gap:48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+.hero .kick{color:var(--lime);font-size:13px;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:20px 0 18px}
+.hero h1 span{color:var(--lime)}
+.hero p{color:var(--soft);font-size:17px;max-width:34em;margin-bottom:30px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stages{display:grid;gap:10px}
+.stages .lead{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--lime);margin-bottom:4px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-align:left;width:100%;padding:18px 20px;background:var(--card);border:1px solid var(--g3);border-left:4px solid var(--lime);color:var(--white);font:inherit;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.stage:hover{background:var(--lime);color:var(--ink);transform:translateX(4px)}
+.stage .n{font:700 34px/1 "JetBrains Mono",monospace;color:var(--lime);width:2.2ch}
+.stage:hover .n,.stage:hover small{color:var(--ink)}
+.stage b{display:block;font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.stage small{display:block;color:var(--soft);font-size:14.5px;margin-top:3px}
+
+/* sezioni, stessa griglia di index */
+.sec{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(320px,1.6fr);gap:48px;padding:64px 6vw;border-bottom:1px solid var(--g3)}
+.sec.alt{background:#0c0c0c}
+@media(max-width:900px){.sec{grid-template-columns:1fr;gap:24px;padding:48px 6vw}}
+.sh .num{font-family:"JetBrains Mono",monospace;color:var(--lime);font-size:13px}
+.sh h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.sb>p{color:var(--txt);font-size:16px;margin-bottom:16px;max-width:760px}
+.note{font-size:13px;color:var(--g1);border-left:2px solid var(--lime);padding-left:12px;margin:22px 0 0;max-width:760px}
+
+/* come si entra */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.steps div{background:var(--card);border:1px solid var(--g3);border-top:4px solid var(--lime);padding:18px;transition:background .15s,color .15s,transform .15s}
+.steps div:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+.steps div:hover p,.steps div:hover i{color:var(--ink)}
+.steps i{display:block;font:500 12px "JetBrains Mono",monospace;font-style:normal;color:var(--lime);margin-bottom:10px}
+.steps h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+.steps p{font-size:14.5px;color:var(--soft)}
+
+/* aree */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.area{background:var(--card);border:1px solid var(--g3);border-top:4px solid var(--lime);padding:18px 20px}
+.area[open]{background:#1a1f10}
+.area summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.area summary::-webkit-details-marker{display:none}
+.area summary svg{width:34px;height:34px}
+.area summary h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.area summary::after{content:"+";font:500 20px/1 "JetBrains Mono",monospace;color:var(--lime)}
+.area[open] summary::after{content:"−"}
+.area>p{color:var(--txt);font-size:14.5px;margin:14px 0 0}
+.area ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.area li{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--g3);color:#ddd}
+
+/* chiusura, come footer di index */
+.end{padding:80px 6vw 96px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--g3)}
+.end h2{font-size:clamp(32px,5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:1000px}
+.end h2 em{font-style:normal;color:var(--lime)}
+.end p{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--g1);margin-top:24px}
+.foot{padding:26px 6vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--g1)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--lime)}
+
+/* tutte le domande */
+.ov{display:none}
+body.ovon .ov{display:grid}
+body.ovon .hero,body.ovon .sec:not(.ov),body.ovon .end{display:none}
+.ov .legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:6px 0 30px;font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--g1)}
+.ov .legend a:hover{color:var(--lime)}
+.ovl{display:grid;gap:12px;max-width:900px}
+.oq{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 22px;background:var(--card);border:1px solid var(--g3)}
+.oq.scr{background:none;border-style:dashed}
+.oq .nn{font:700 24px/1 "JetBrains Mono",monospace;color:var(--lime)}
+.oq.scr .nn{font-size:15px;color:var(--g1);padding-top:4px}
+.oq h3{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.oq h3 sup{color:var(--lime)}
+.oq .alt{color:var(--soft);font-size:15px;margin:6px 0 0}
+.oq .h{color:var(--g1);font-size:15px;margin:6px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.meta span{font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.03em;padding:4px 9px;border:1px solid var(--g3);color:#bbb}
+.meta .cond{border-color:var(--lime);color:var(--lime)}
+.oo{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.oo li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--txt)}
+.oo i{font-style:normal;flex:none;display:grid;place-items:center;min-width:24px;height:24px;border:1px solid var(--g3);font:700 12px "JetBrains Mono",monospace;color:var(--lime)}
+.oo small{color:var(--g1)}
+
+/* funnel a schermo intero */
+.tf{position:fixed;inset:0;z-index:20;background:var(--ink);display:none;flex-direction:column}
+.tf.on{display:flex}
+.tf .bar{height:4px;background:var(--g3)}
+.tf .bar span{display:block;height:100%;width:0;background:var(--lime);transition:width .35s}
+.tf header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;border-bottom:1px solid var(--g3)}
+.x{width:44px;height:44px;border:1px solid var(--g3);background:none;color:var(--white);font-size:22px;cursor:pointer}
+.x:hover{border-color:var(--lime);color:var(--lime)}
+.stage-area{flex:1;overflow-y:auto;display:flex;align-items:safe center;justify-content:center;padding:20px 6vw 96px}
+.q{width:100%;max-width:760px;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.q h2{font-weight:600;font-size:clamp(24px,3.4vw,36px);line-height:1.2;letter-spacing:-.02em;display:flex;gap:14px}
+.q h2 .num{flex:none;display:inline-flex;align-items:center;gap:4px;font:500 14px/1 "JetBrains Mono",monospace;color:var(--lime);margin-top:.6em}
+.q h2 .num::after{content:"/"}
+.q h2 sup{color:var(--lime);font-size:.6em}
+.q .hint{color:var(--g1);font-size:clamp(16px,1.6vw,18px);margin:10px 0 0}
+.q.big h2{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.03em;display:block}
+.q.big .hint{color:var(--soft)}
+.q .body{margin-top:30px}
+.line{width:100%;border:0;border-bottom:2px solid var(--g3);background:none;color:var(--white);font:clamp(20px,2.6vw,28px)/1.4 Inter,sans-serif;padding:8px 2px;resize:none;outline:none}
+.line:focus{border-color:var(--lime)}
+.line::placeholder{color:#555}
+.kb{font:500 12px "JetBrains Mono",monospace;color:var(--g1);margin-top:10px}
+.kb b{color:var(--soft);font-weight:500}
+.ch{display:grid;gap:8px;max-width:540px}
+.c{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border:1px solid var(--g3);background:var(--card);color:var(--white);font:16.5px/1.35 Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.c:hover{border-color:var(--lime)}
+.c .k{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border:1px solid var(--g3);font:700 12px "JetBrains Mono",monospace;color:var(--lime)}
+.c small{display:block;color:var(--g1);font-size:14px;margin-top:2px}
+.c[aria-pressed=true],.c[aria-checked=true]{border-color:var(--lime);background:#1a1f10}
+.c[aria-pressed=true] .k,.c[aria-checked=true] .k{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:0;border-top:1px solid var(--g3)}
+.list li{color:var(--txt);font-size:16px;padding:12px 0;border-bottom:1px solid var(--g3)}
+.list b{color:var(--lime);font-weight:600}
+.acts{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.ok{min-height:46px;padding:10px 24px;border:0;background:var(--lime);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.ok:hover{filter:brightness(1.07)}
+.ok.lg{padding:14px 30px;font-size:18px}
+.clear{background:none;border:0;color:var(--g1);text-decoration:underline;font:15px Inter,sans-serif;cursor:pointer;padding:10px 4px}
+.time{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--g1)}
+.err{color:#ffb4a0;font-size:15px;margin:14px 0 0;min-height:1.2em}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15.5px;color:var(--soft);cursor:pointer;max-width:620px}
+.chk input{width:20px;height:20px;flex:none;accent-color:var(--lime);margin:2px 0 0}
+.nav3{position:absolute;right:6vw;bottom:18px;display:flex;gap:6px}
+.nav3 button{width:44px;height:44px;border:0;background:var(--lime);color:var(--ink);font-size:18px;cursor:pointer}
+.nav3 button:disabled{opacity:.3;cursor:default}
+.res .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.res .tags li{padding:6px 13px;border-radius:999px;border:1px solid var(--g3);font-size:14px;color:#ddd}
+.res .tags li.l{border-color:var(--lime);color:var(--white)}
+.res h4{font:500 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--lime);margin:30px 0 0}
+</style>
+</head>
+<body>
+
+<div class="draft">Bozza · le risposte restano in questa pagina, non vengono salvate né inviate</div>
+<header class="top">
+  <div class="in">
+    <a class="wm" href="index.html" aria-label="VIVAIO, torna alla Vision">VIVAIO<span>.</span></a>
+    <nav aria-label="Navigazione">
+      <a class="o" href="#come">Come si entra</a>
+      <a class="o" href="#aree">Le aree</a>
+      <a href="#domande">Tutte le domande</a>
+      <a href="https://vivaio.studio/event/">Eventi</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="entra">
+  <div>
+    <div class="kick mono">join the community</div>
+    <h1>Entra in <span>VIVAIO.</span></h1>
+    <p>Non serve avere un'idea per entrare. Serve la voglia di scoprire cosa è possibile, e di farlo crescere insieme a noi.</p>
+    <div class="row"><button class="btn" type="button" data-open>Candidati ora →</button><a class="btn ghost" href="#aree">Scopri le aree</a></div>
+  </div>
+  <div class="stages" id="stages"><p class="lead">Dove sei, oggi?</p></div>
+</section>
+
+<section class="sec" id="come">
+  <div class="sh"><div class="num">01 /</div><h2>Come si entra</h2></div>
+  <div class="sb">
+    <div class="steps">
+      <div><i>01</i><h3>Conosci VIVAIO</h3><p>Leggi il <a href="manifesto.html">manifesto</a>, vieni a un Vivaio Talk o scrivici su Instagram.</p></div>
+      <div><i>02</i><h3>Candidati</h3><p>Una domanda alla volta: chi sei, in quali aree vuoi metterti in gioco, quanto tempo hai.</p></div>
+      <div><i>03</i><h3>Facciamo due chiacchiere</h3><p>Ti scriviamo per conoscerci e capire insieme da dove partire.</p></div>
+      <div><i>04</i><h3>Sei dentro</h3><p>Inizi a lavorare con la tua area. Le porte si aprono lavorando.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="aree">
+  <div class="sh"><div class="num">02 /</div><h2>Dove puoi metterti in gioco</h2></div>
+  <div class="sb">
+    <p>VIVAIO cresce grazie a chi lo vive. Queste sono le aree in cui si lavora: scegli quelle in cui vorresti dare una mano, anche se non hai esperienza.</p>
+    <div class="grid" id="areaGrid"></div>
+    <p class="note">Non preoccuparti troppo della scelta: potrai sempre cambiare area.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div><h2>We don't just grow startups. <em>We grow people who build them.</em></h2><p>Ci vogliono circa 5 minuti</p></div>
+  <button class="btn" type="button" data-open>Candidati ora →</button>
+</section>
+
+<section class="sec ov" id="domande">
+  <div class="sh"><div class="num">— /</div><h2>Tutte le domande</h2></div>
+  <div class="sb">
+    <p>Il funnel di candidatura in una sola pagina, nell'ordine in cui appare. Le domande con il bordo lime compaiono solo in certi casi.</p>
+    <div class="legend"><span id="ovcount"></span><span><b style="color:var(--lime)">*</b> obbligatoria</span><a href="#entra">← Torna alla pagina</a><button class="btn" type="button" data-open style="min-height:40px;padding:8px 18px;font-size:15px">Prova il funnel</button></div>
+    <div class="ovl" id="ovl"></div>
+  </div>
+</section>
+
+<footer class="foot"><span>VIVAIO · Padova</span><a href="index.html">← Vision</a><a href="https://www.instagram.com/vivaio.pd">@vivaio.pd</a></footer>
+
+<div class="tf" id="tf" role="dialog" aria-modal="true" aria-label="Candidatura a VIVAIO">
+  <div class="bar"><span id="bar"></span></div>
+  <header>
+    <span class="wm">VIVAIO<span>.</span></span>
+    <button class="x" type="button" id="close" aria-label="Chiudi">×</button>
+  </header>
+  <div class="stage-area" id="sa"></div>
+  <div class="nav3"><button type="button" id="prev" aria-label="Domanda precedente">↑</button><button type="button" id="nxt" aria-label="Domanda successiva">↓</button></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+const phases=[
+  {id:'-1',n:'−1',title:'Sono curioso',sub:'Il mondo delle startup mi incuriosisce, ma non ho un\'idea precisa.'},
+  {id:'0',n:'0',title:'Ho un\'idea o un problema',sub:'Voglio capire se vale la pena lavorarci.'},
+  {id:'1',n:'1',title:'Sto già costruendo',sub:'Ho un progetto avviato: interviste, un prototipo, i primi utenti.'}
+];
+const areas=[
+  ['eventi','Eventi','Ideare e organizzare Vivaio Talk, serate di networking, Dead Startup Society e visite in azienda.',['Organizzazione','Logistica','Rapporto con gli ospiti'],'M6 30V14h28v16zM6 19h28M13 10v6M27 10v6'],
+  ['programmi','Programmi','Progettare i format per chi ha un\'idea o un progetto: Idea Jam, Validation Sprint, PMF Lab.',['Facilitazione','Metodi di validazione','Mentoring'],'M8 32V22M16 32V16M24 32V12M32 32V8'],
+  ['comunicazione','Comunicazione','Raccontare VIVAIO su Instagram e non solo: contenuti, foto, video, newsletter.',['Social','Scrittura','Foto e video','Grafica'],'M8 16h8l12-7v22l-12-7H8zM16 24l2 8'],
+  ['community','Community','Accogliere chi entra, far conoscere le persone tra loro, curare le candidature e tenere viva la community.',['Accoglienza','Relazioni','Ascolto'],'M14 18a5 5 0 1 0 0-.1M28 18a5 5 0 1 0 0-.1M5 32c1-6 5-8 9-8s8 2 9 8M19 32c1-6 5-8 9-8s8 2 9 8'],
+  ['partner','Partner','Costruire rapporti con università, aziende, incubatori e sponsor del territorio.',['Relazioni esterne','Fundraising','Negoziazione'],'M6 22l8-8 6 4 6-4 8 8-14 10z'],
+  ['tech','Tech e AI','Curare sito, strumenti e automazioni, e portare l\'AI dentro i nostri format.',['Sviluppo','No-code','AI','Dati'],'M14 12l-8 8 8 8M26 12l8 8-8 8M22 9l-4 22']
+];
+const aicon=d=>`<svg viewBox="0 0 40 40" fill="none" stroke="#C4F85A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+$('areaGrid').innerHTML=areas.map(a=>`<details class="area"><summary>${aicon(a[4])}<h3>${a[1]}</h3></summary><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+$('stages').insertAdjacentHTML('beforeend',phases.map(p=>`<button type="button" class="stage" data-phase="${p.id}"><span class="n">${p.n}</span><span><b>${p.title}</b><small>${p.sub}</small></span></button>`).join(''));
+
+const yn=[['si','Sì'],['no','No'],['forse','Non lo so ancora']];
+const student=a=>(a.ruolo||[]).includes('studente');
+const Q=[
+  {id:'intro',t:'intro',q:'Entra in VIVAIO!',hint:'Cerchiamo persone curiose e motivate per far crescere la community. Non serve avere un\'idea: serve voglia di mettersi in gioco.',btn:'Iniziamo'},
+  {id:'nome',t:'text',q:'Come ti chiami?',req:1,ph:'Nome e cognome',ac:'name'},
+  {id:'email',t:'email',q:'Qual è la tua email?',req:1,ph:'nome@esempio.it',ac:'email'},
+  {id:'eta',t:'choice',q:'Quanti anni hai?',req:1,o:[['u18','Meno di 18'],['18','18–21'],['22','22–25'],['26','26–30'],['30','Più di 30']]},
+  {id:'ruolo',t:'multi',q:'Chi sei, oggi?',hint:'Scegli tutte le risposte che ti descrivono.',req:1,o:[['studente','Studente o studentessa'],['founder','Founder o co-founder','Ho avviato una startup o un progetto mio'],['startup','Lavoro in una startup'],['dev','Sviluppatore o sviluppatrice'],['altro','Altro']]},
+  {id:'fase',t:'choice',q:'Dove sei, oggi?',hint:'Scegli la fase che senti più tua.',req:1,o:phases.map(p=>[p.id,`${p.n} · ${p.title}`,p.sub])},
+  {id:'ruoloAltro',t:'text',q:'Raccontaci in poche parole chi sei.',req:1,ph:'Es. designer freelance, ricercatrice, consulente…',cond:'Solo se ha scelto «Altro»',when:a=>(a.ruolo||[]).includes('altro')},
+  {id:'cosa',t:'text',q:a=>student(a)?'Cosa studi e a che anno sei?':'Di cosa ti occupi?',hint:a=>student(a)?'Es. 2° anno di Ingegneria gestionale':'Es. sviluppatrice in un\'azienda di Padova, freelance, in cerca di lavoro',req:1,ph:'Scrivi qui…'},
+  {id:'ateneo',t:'text',cond:'Solo se ha scelto «Studente o studentessa»',q:'In quale università o scuola?',req:1,ph:'Es. Università di Padova',when:student},
+  {id:'info',t:'info',q:'In VIVAIO si lavora in sei aree.',hint:'Leggi cosa fa ognuna, poi ti chiediamo quali ti interessano.'},
+  {id:'rank',t:'rank',q:'Quali aree ti interessano di più?',hint:'Toccale in ordine di preferenza, dalla prima. Non possiamo promettere la prima scelta, ma ne terremo conto.',req:1},
+  {id:'no',t:'multi',q:'C\'è un\'area in cui NON vorresti lavorare?',hint:'Scegli tutte quelle che vuoi, oppure vai avanti.',o:areas.map(a=>[a[0],a[1]])},
+  {id:'perche',t:'long',q:'Perché vuoi entrare in VIVAIO?',req:1},
+  {id:'ottenere',t:'long',q:'Cosa vorresti ottenere, o realizzare, stando in VIVAIO?',req:1},
+  {id:'progetto',t:'long',q:'Raccontaci un progetto o un\'iniziativa che hai portato avanti in prima persona.',hint:'Non deve essere per forza una startup: un evento, un\'associazione, un lavoro, un progetto all\'università, qualcosa che hai costruito da zero. Cosa hai fatto tu, cosa è andato bene e cosa no?',req:1},
+  {id:'descr',t:'long',q:'Come ti descriverebbe la persona che ti conosce meglio?',hint:'Facoltativo, ma ci aiuta a conoscerti.'},
+  {id:'tempo',t:'choice',q:'Quanto tempo puoi dedicare a VIVAIO ogni settimana?',req:1,o:[['2','2–4 ore','Ci sono quando posso'],['3','3–6 ore','Un impegno costante'],['6','6 ore o più','Voglio entrare nel vivo']]},
+  {id:'incontri',t:'choice',q:'Ci incontriamo regolarmente di persona a Padova. Riusciresti a esserci?',req:1,o:yn},
+  {id:'lead',t:'choice',q:'Se se ne presentasse l\'occasione, ti piacerebbe prenderti più responsabilità e guidare un\'iniziativa?',hint:'Non possiamo garantire che si apra un ruolo, ma ci fa piacere saperlo.',o:[['si','Sì'],['no','No']]},
+  {id:'link',t:'final',q:'Vuoi lasciarci il tuo LinkedIn o Instagram?',hint:'Non è necessario, se non ce l\'hai o non vuoi condividerlo.',ph:'https://'}
+];
+
+let A={},i=0,rank=[],done=false;
+const vis=()=>Q.filter(q=>!q.when||q.when(A));
+const val=(f,x)=>typeof f==='function'?f(A):f;
+const numOf=q=>vis().filter(x=>!['intro','info'].includes(x.t)).indexOf(q)+1;
+
+function render(focus=true){
+  const v=vis();i=Math.max(0,Math.min(i,v.length-1));
+  const q=v[i],sa=$('sa');
+  $('bar').style.width=(done?100:i/(v.length-1)*100)+'%';
+  $('prev').disabled=done||i===0;$('nxt').disabled=done||i===v.length-1;
+  if(done){sa.innerHTML=result();sa.querySelector('#again')?.addEventListener('click',()=>{done=false;i=1;render()});return}
+  const n=numOf(q),head=q.t==='intro'?'':`<h2>${n?`<span class="num">${n}</span>`:''}<span>${esc(val(q.q))}${q.req?'<sup>*</sup>':''}</span></h2>${q.hint?`<p class="hint">${esc(val(q.hint))}</p>`:''}`;
+  let body='',okTxt='OK';
+  if(q.t==='intro'){body=`<h2>${q.q}</h2><p class="hint">${q.hint}</p>`;okTxt=q.btn}
+  else if(['text','email'].includes(q.t))body=`<input class="line" id="in" type="${q.t}" autocomplete="${q.ac||'off'}" placeholder="${q.ph}" value="${esc(A[q.id])}">`;
+  else if(q.t==='long')body=`<textarea class="line" id="in" rows="1" placeholder="Scrivi qui la tua risposta…">${esc(A[q.id])}</textarea><p class="kb"><b>Maiusc + Invio</b> per andare a capo</p>`;
+  else if(q.t==='choice')body=`<div class="ch" role="radiogroup">${q.o.map((o,k)=>`<button type="button" class="c" role="radio" aria-checked="${A[q.id]===o[0]}" data-v="${o[0]}"><span class="k">${L[k]}</span><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join('')}</div>`;
+  else if(q.t==='multi')body=`<p class="kb" style="margin:0 0 12px">Scegli tutte quelle che valgono</p><div class="ch">${q.o.map((o,k)=>`<button type="button" class="c" aria-pressed="${(A[q.id]||[]).includes(o[0])}" data-v="${o[0]}"><span class="k">${L[k]}</span><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></button>`).join('')}</div>`;
+  else if(q.t==='rank'){rank=A.rank||[];body=`<div class="ch">${areas.map((a,k)=>{const r=rank.indexOf(a[0]);return`<button type="button" class="c" aria-pressed="${r>=0}" data-v="${a[0]}"><span class="k">${r>=0?r+1:L[k]}</span><span>${a[1]}</span></button>`}).join('')}</div><button type="button" class="clear" id="clr">Azzera</button>`}
+  else if(q.t==='info')body=`<ul class="list">${areas.map(a=>`<li><b>${a[1]}</b> · ${a[2]}</li>`).join('')}</ul><p class="hint" style="margin-top:22px">Non preoccuparti troppo della scelta: potrai sempre cambiare area.</p>`;
+  else if(q.t==='final'){body=`<input class="line" id="in" type="url" placeholder="${q.ph}" value="${esc(A.link)}">
+    <label class="chk"><input type="checkbox" id="manif" ${A.manif?'checked':''}> Ho letto i dieci principi del manifesto VIVAIO e mi ci ritrovo.</label>
+    <label class="chk"><input type="checkbox" id="priv" ${A.priv?'checked':''}> Acconsento al trattamento dei miei dati per essere contattato da VIVAIO, secondo l'informativa privacy.<sup style="color:var(--lime)">*</sup></label>`;okTxt='Invia'}
+  sa.innerHTML=`<div class="q${q.t==='intro'?' big':''}">${q.t==='intro'?body:head+`<div class="body">${body}</div>`}<p class="err" id="err" role="alert"></p><div class="acts"><button type="button" class="ok${q.t==='intro'||q.t==='final'?' lg':''}" id="ok">${okTxt}</button>${q.t==='intro'?'<span class="time">◷ Ci vogliono circa 5 minuti</span>':q.t==='final'?'':'<span class="kb">premi <b>Invio ↵</b></span>'}</div></div>`;
+  sa.scrollTop=0;
+  const inp=$('in');
+  if(inp){inp.addEventListener('input',()=>{A[q.id]=inp.value;$('err').textContent='';if(q.t==='long')grow(inp)});if(q.t==='long')grow(inp);if(focus)setTimeout(()=>inp.isConnected&&inp.focus({preventScroll:true}),60)}
+  else if(focus)setTimeout(()=>(sa.querySelector('.c')||$('ok'))?.focus({preventScroll:true}),60);
+  $('manif')?.addEventListener('change',e=>A.manif=e.target.checked);
+  $('priv')?.addEventListener('change',e=>{A.priv=e.target.checked;$('err').textContent=''});
+  $('clr')?.addEventListener('click',()=>{A.rank=[];render(false)});
+  sa.querySelectorAll('.c').forEach(b=>b.addEventListener('click',()=>pick(q,b.dataset.v)));
+  $('ok').addEventListener('click',next);
+}
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+
+function pick(q,v){
+  if(q.t==='choice'){A[q.id]=v;render(false);setTimeout(next,280);return}
+  if(q.t==='multi'){const s=new Set(A[q.id]||[]);s.has(v)?s.delete(v):s.add(v);A[q.id]=[...s]}
+  if(q.t==='rank'){const r=[...(A.rank||[])],k=r.indexOf(v);k>=0?r.splice(k,1):r.push(v);A.rank=r}
+  render(false);$('err').textContent='';
+}
+
+function check(q){
+  if(q.t==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((A.email||'').trim()))return'Controlla l\'indirizzo email.';
+  if(q.t==='rank'&&!(A.rank||[]).length)return'Scegli almeno un\'area.';
+  if(q.t==='final'&&!A.priv)return'Per contattarti ci serve il tuo consenso.';
+  if(q.req&&!['rank'].includes(q.t)&&!String(A[q.id]??'').trim())return q.t==='choice'?'Scegli una risposta.':q.t==='multi'?'Scegli almeno una risposta.':'Questa risposta è necessaria.';
+  return'';
+}
+function next(){
+  const v=vis(),q=v[i],m=check(q);
+  if(m){$('err').textContent=m;return}
+  if(q.t==='final'){done=true;render();return}
+  i=Math.min(i+1,v.length-1);render();
+}
+function result(){
+  const ph=phases.find(p=>p.id===A.fase)||phases[0];
+  const an=id=>areas.find(a=>a[0]===id)[1];
+  const first=String(A.nome||'').trim().split(/\s+/)[0];
+  const t={2:'2–4 ore',3:'3–6 ore',6:'6 ore o più'}[A.tempo];
+  return`<div class="q big res"><h2>Grazie, ${esc(first)}!</h2><p class="hint">La tua candidatura è pronta. Ti scriveremo a <b>${esc(A.email)}</b> per conoscerci e capire insieme da dove partire.</p>
+  <h4>Il tuo profilo VIVAIO</h4><ul class="tags"><li class="l">Fase ${ph.n} · ${ph.title}</li>${(A.rank||[]).map((r,k)=>`<li class="l">${k+1}. ${an(r)}</li>`).join('')}${t?`<li>${t} a settimana</li>`:''}${A.lead==='si'?'<li>Interessato a guidare un\'iniziativa</li>':''}</ul>
+  <div class="acts"><a class="ok lg" style="text-decoration:none" href="https://vivaio.studio/event/">Guarda i prossimi eventi</a><button type="button" class="clear" id="again">Modifica le risposte</button></div></div>`;
+}
+
+const TL={intro:'Schermata iniziale',info:'Schermata informativa',text:'Risposta breve',email:'Email',long:'Risposta lunga',choice:'Scelta singola',multi:'Scelta multipla',rank:'Classifica',final:'Ultima domanda + consensi'};
+function overview(){
+  const S={ruolo:['studente']},O={ruolo:[]};let n=0;
+  const ev=(f,a)=>typeof f==='function'?f(a):f;
+  const opts=q=>q.t==='rank'?areas.map(a=>[a[0],a[1]]):q.o;
+  $('ovl').innerHTML=Q.map(q=>{
+    const scr=['intro','info'].includes(q.t);if(!scr)n++;
+    const t1=ev(q.q,S),t2=ev(q.q,O),h1=ev(q.hint,S),h2=ev(q.hint,O);
+    const o=opts(q);
+    let extra='';
+    if(q.t==='info')extra=`<ul class="oo">${areas.map(a=>`<li><b>${a[1]}</b> <small>${a[2]}</small></li>`).join('')}</ul>`;
+    if(q.t==='final')extra=`<ul class="oo"><li><i>☐</i>Ho letto i dieci principi del manifesto VIVAIO e mi ci ritrovo.</li><li><i>☐</i>Acconsento al trattamento dei miei dati per essere contattato da VIVAIO, secondo l'informativa privacy. <b style="color:var(--lime)">*</b></li></ul>`;
+    if(q.t==='intro')extra=`<p class="h">Pulsante «${q.btn}» · Ci vogliono circa 5 minuti</p>`;
+    return`<article class="oq${scr?' scr':''}"><div class="nn">${scr?'—':n}</div><div>
+      <h3>${esc(t1)}${q.req?' <sup>*</sup>':''}</h3>${t1!==t2?`<p class="alt">Per chi non studia: «${esc(t2)}»</p>`:''}
+      ${h1?`<p class="h">${esc(h1)}</p>`:''}${h2&&h2!==h1?`<p class="h">Per chi non studia: ${esc(h2)}</p>`:''}
+      ${o?`<ul class="oo">${o.map((x,k)=>`<li><i>${q.t==='rank'?k+1:L[k]}</i><span>${x[1]}${x[2]?` <small>· ${x[2]}</small>`:''}</span></li>`).join('')}</ul>`:''}
+      ${extra}
+      <div class="meta"><span>${TL[q.t]}</span>${q.ph&&!['intro'].includes(q.t)&&q.ph!=='Scrivi qui…'?`<span>Esempio nel campo: ${esc(q.ph)}</span>`:''}${q.cond?`<span class="cond">${q.cond}</span>`:''}</div>
+    </div></article>`}).join('');
+  $('ovcount').textContent=`${n} domande · ${Q.filter(q=>q.cond).length} condizionali`;
+}
+overview();
+const route=()=>{const on=location.hash==='#domande';document.body.classList.toggle('ovon',on);if(on)scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+document.querySelectorAll('a[href="#entra"],a[href="#come"],a[href="#aree"]').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('ovon')));
+
+function open(at){
+  $('tf').classList.add('on');document.body.style.overflow='hidden';
+  if(at!=null)i=at;render();
+}
+function close(){$('tf').classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open()));
+document.querySelectorAll('.stage').forEach(b=>b.addEventListener('click',()=>{A.fase=b.dataset.phase;open(i>0?null:1)}));
+$('close').addEventListener('click',close);
+$('prev').addEventListener('click',()=>{i--;render()});
+$('nxt').addEventListener('click',()=>{const m=check(vis()[i]);if(m){$('err').textContent=m;return}i++;render()});
+
+document.addEventListener('keydown',e=>{
+  if(!$('tf').classList.contains('on'))return;
+  if(e.key==='Escape'){close();return}
+  if(done)return;
+  const q=vis()[i],tag=e.target.tagName;
+  if(e.key==='Enter'&&!e.shiftKey&&!(tag==='BUTTON'&&e.target.id!=='ok'&&!e.target.classList.contains('c'))){
+    if(tag==='BUTTON'&&e.target.classList.contains('c'))return;
+    e.preventDefault();next();return}
+  if(tag==='INPUT'||tag==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=L.indexOf(e.key.toUpperCase());
+  const btns=[...$('sa').querySelectorAll('.c')];
+  if(k>=0&&btns[k]){e.preventDefault();pick(q,btns[k].dataset.v)}
+});
+
+const snap=()=>({A,i,done,open:$('tf').classList.contains('on')});
+window.claude?.hot?.snapshot(snap);
+const start=d=>{if(d&&d.A){A=d.A;i=d.i|0;done=!!d.done;if(d.open)open()}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
